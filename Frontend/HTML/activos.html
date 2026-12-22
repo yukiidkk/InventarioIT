@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Activos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item active">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="agregar_activo.html" class="btn-agregar-activo">
+                <i class="fa-solid fa-plus"></i>
+                <span class="menu-text">Agregar activo</span>
+            </a>
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="activos-header">
+                <h1 class="section-main-title">Activos</h1>
+                <div class="activos-tools">
+                    <div class="search-box">
+                        <input type="text" id="buscador" placeholder="Buscar" />
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    </div>
+                    <!-- Filtro en cascada: cada grupo se despliega dentro del menú -->
+                    <div class="filtro-dropdown" id="filtro-dropdown">
+                        <button type="button" class="filtro-toggle" id="filtro-toggle"
+                                aria-haspopup="true" aria-expanded="false" aria-controls="filtro-menu">
+                            <span id="filtro-texto">Filtrar por</span>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="filtro-menu" id="filtro-menu" hidden>
+                            <button type="button" class="filtro-limpiar" id="filtro-limpiar" hidden>
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i> Quitar filtro
+                            </button>
+
+                            <div >
+                                <button type="button" class="filtro-grupo-btn" aria-expanded="false">
+                                    Categoría <i class="fa-solid fa-chevron-down filtro-chevron" aria-hidden="true"></i>
+                                </button>
+                                <ul class="filtro-opciones" id="filtro-opciones-categoria" hidden></ul>
+                            </div>
+
+                            <div >
+                                <button type="button" class="filtro-grupo-btn" aria-expanded="false">
+                                    Área <i class="fa-solid fa-chevron-down filtro-chevron" aria-hidden="true"></i>
+                                </button>
+                                <ul class="filtro-opciones" id="filtro-opciones-area" hidden></ul>
+                            </div>
+
+                            <div >
+                                <button type="button" class="filtro-grupo-btn" aria-expanded="false">
+                                    Estado <i class="fa-solid fa-chevron-down filtro-chevron" aria-hidden="true"></i>
+                                </button>
+                                <ul class="filtro-opciones" hidden>
+                                    <li><button type="button" class="filtro-opcion" data-tipo="estado" data-valor="Bueno">Bueno</button></li>
+                                    <li><button type="button" class="filtro-opcion" data-tipo="estado" data-valor="Medio">Medio</button></li>
+                                    <li><button type="button" class="filtro-opcion" data-tipo="estado" data-valor="Malo">Malo</button></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-nuevo-activo">
+                        <i class="fa-solid fa-plus"></i> Agregar activo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla de activos -->
+            <div class="activos-table-wrapper">
+                <table class="activos-table">
+                    <thead>
+                        <tr>
+                            <th class="col-check"></th>
+                            <th>ID</th>
+                            <th>Nombre del activo</th>
+                            <th>Identificador</th>
+                            <th>Categoría</th>
+                            <th>Área</th>
+                            <th>Ip</th>
+                            <th>MacAddress</th>
+                            <th>Estado</th>
+                            <th>Creado por</th>
+                            <th data-permiso="historial">Historial</th>
+                            <th>QR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activos-tbody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Acciones -->
+            <div class="activos-actions">
+                <button class="btn-eliminar">Eliminar activo seleccionado</button>
+                <button class="btn-modificar">Modificar activo seleccionado</button>
+                <button class="btn-responsiva" data-permiso="responsiva">Generar responsiva</button>
+                <button class="btn-conteo">Conteo</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Responsiva -->
+    <div class="modal-overlay" id="modal-responsiva" data-permiso="responsiva">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>Generar responsiva</h3>
+                <button class="modal-close" data-close="modal-responsiva" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form class="modal-body" id="form-responsiva" novalidate>
+                <p class="responsiva-resumen" id="responsiva-resumen"></p>
+                <label for="responsiva-persona" class="responsiva-label">Nombre de la persona a cargo</label>
+                <input type="text" id="responsiva-persona" class="responsiva-input" maxlength="150" autocomplete="off" />
+                <p class="aviso aviso-error" id="responsiva-error" role="alert" hidden></p>
+                <div class="modal-botones">
+                    <button type="button" class="btn-modal btn-modal-secundario" id="responsiva-cancelar">Cancelar</button>
+                    <button type="submit" class="btn-modal btn-modal-primario" id="responsiva-generar">Generar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Historial -->
+    <div class="modal-overlay" id="modal-historial" data-permiso="historial">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>Historial del activo</h3>
+                <button class="modal-close" data-close="modal-historial">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="historial-contenido">
+                <!-- Registros de historial -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal QR -->
+    <div class="modal-overlay" id="modal-qr">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>Código QR</h3>
+                <button class="modal-close" data-close="modal-qr">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body modal-qr-body">
+                <div class="qr-contenido" id="qr-contenido">
+                </div>
+                <div class="qr-acciones">
+                    <button type="button" class="btn-ver" id="btn-imprimir-qr">Imprimir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\activos.js"></script>
+</body>
+</html>

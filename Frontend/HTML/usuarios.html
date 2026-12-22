@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Usuarios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item active">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="agregar_activo.html" class="btn-agregar-activo">
+                <i class="fa-solid fa-plus"></i>
+                <span class="menu-text">Agregar activo</span>
+            </a>
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="activos-header">
+                <h1 class="section-main-title">Usuarios</h1>
+                <div class="activos-tools">
+                    <div class="search-box">
+                        <input type="text" id="buscador" placeholder="Buscar" />
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    </div>
+                    <a href="agregar_usuario.html" class="btn-nuevo-activo">
+                        <i class="fa-solid fa-plus"></i> Agregar usuario
+                    </a>
+                </div>
+            </div>
+
+            <div class="activos-table-wrapper">
+                <table class="activos-table">
+                    <thead>
+                        <tr>
+                            <th class="col-check"></th>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellidos</th>
+                            <th>Usuario</th>
+                            <th>Privilegios</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usuarios-tbody">
+                        <!-- Filas generadas dinámicamente desde usuarios.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="categorias-actions">
+                <button class="btn-modificar" id="btn-modificar">Modificar usuario seleccionado</button>
+                <button class="btn-eliminar" id="btn-eliminar">Eliminar usuario seleccionado</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\usuarios.js"></script>
+</body>
+</html>

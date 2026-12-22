@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Áreas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item active">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="agregar_activo.html" class="btn-agregar-activo">
+                <i class="fa-solid fa-plus"></i>
+                <span class="menu-text">Agregar activo</span>
+            </a>
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="categorias-header">
+                <h1 class="section-main-title">Áreas</h1>
+                <div class="search-box">
+                    <input type="text" id="buscador" placeholder="Buscar" />
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                </div>
+            </div>
+
+            <div class="categorias-layout">
+                <!-- Panel izquierdo formulario -->
+                <aside class="categorias-form-panel">
+                    <div class="form-field">
+                        <label for="nombre-area">Nombre*</label>
+                        <input type="text" id="nombre-area" maxlength="30" placeholder="" />
+                    </div>
+                    <button class="btn-agregar-categoria">
+                        <i class="fa-solid fa-plus"></i> Agregar área
+                    </button>
+                </aside>
+
+                <!-- Panel derecho tabla -->
+                <div class="categorias-table-panel">
+                    <table class="categorias-table">
+                        <thead>
+                            <tr>
+                                <th class="col-check"></th>
+                                <th>ID <i class="fa-solid fa-circle-info info-icon"></i></th>
+                                <th>Nombre área <i class="fa-solid fa-circle-info info-icon"></i></th>
+                                <th>Creado por <i class="fa-solid fa-circle-info info-icon"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="areas-tbody">
+                        </tbody>
+                    </table>
+
+                    <div class="categorias-actions">
+                        <button class="btn-modificar">Modificar área seleccionada</button>
+                        <button class="btn-eliminar">Eliminar área seleccionada</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\areas.js"></script>
+</body>
+</html>

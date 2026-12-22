@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Agregar usuario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item active">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <h1 class="section-main-title">Agregar usuario</h1>
+
+            <form id="form-usuario" class="activo-form" autocomplete="off" novalidate>
+                <div class="activo-form-grid">
+                    <!-- Columna izquierda -->
+                    <div class="activo-form-col">
+                        <div class="form-field">
+                            <label for="nombre">Nombre*</label>
+                            <input type="text" id="nombre" maxlength="30" required />
+                        </div>
+                        <div class="form-field">
+                            <label for="apellidos">Apellidos*</label>
+                            <input type="text" id="apellidos" maxlength="35" required />
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha -->
+                    <div class="activo-form-col">
+                        <div class="form-field">
+                            <label for="privilegios">Privilegios*</label>
+                            <select id="privilegios" required>
+                                <option value="">Selecciona los privilegios</option>
+                                <option value="Administrador">Administrador</option>
+                                <option value="Usuario">Usuario</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="usuario">Usuario*</label>
+                            <input type="text" id="usuario" maxlength="15" required />
+                        </div>
+                        <div class="form-field">
+                            <label for="contrasena">Contraseña*</label>
+                            <input type="password" id="contrasena" minlength="8" maxlength="12" autocomplete="new-password" required />
+                            <small class="campo-ayuda">De 8 a 12 caracteres</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activo-form-footer">
+                    <button type="submit" class="btn-crear-activo">Crear usuario</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\agregar_usuario.js"></script>
+</body>
+</html>

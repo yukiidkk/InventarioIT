@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Conteo de activos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item active">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="agregar_activo.html" class="btn-agregar-activo">
+                <i class="fa-solid fa-plus"></i>
+                <span class="menu-text">Agregar activo</span>
+            </a>
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="conteo-header">
+                <h1 class="section-main-title">Conteo de activos</h1>
+                <div class="conteo-filtros">
+                    <select id="filtro-area" class="filtro-select">
+                        <option value="">Área</option>
+                    </select>
+                    <select id="filtro-categoria" class="filtro-select">
+                        <option value="">Categoría</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="conteo-layout">
+                <!-- Activos esperados según los filtros -->
+                <div class="conteo-table-panel">
+                    <table class="conteo-table">
+                        <thead>
+                            <tr>
+                                <th class="col-estado"><span class="sr-only">Contabilizado</span></th>
+                                <th>ID</th>
+                                <th>Nombre del activo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="conteo-tbody">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="conteo-lado">
+                    <!-- Entrada de conteo -->
+                    <form class="conteo-scan" id="form-escaneo" autocomplete="off">
+                        <label for="entrada-id">Escanear o ingresar ID o identificador</label>
+                        <div class="conteo-scan-fila">
+                            <input type="text" id="entrada-id" maxlength="60" autocomplete="off"
+                                   spellcheck="false" placeholder="Escanea el QR o escribe el ID o identificador" />
+                            <button type="submit" class="btn-escanear">Agregar</button>
+                        </div>
+                        <p id="escaneo-mensaje" class="conteo-mensaje" role="status" aria-live="polite"></p>
+                    </form>
+
+                    <!-- Resumen -->
+                    <div class="conteo-resumen">
+                        <div class="resumen-dato">
+                            <span class="resumen-label">Esperados</span>
+                            <span class="resumen-valor" id="total-esperados">0</span>
+                        </div>
+                        <div class="resumen-dato">
+                            <span class="resumen-label">Contabilizados</span>
+                            <span class="resumen-valor" id="total-contabilizados">0</span>
+                        </div>
+                        <div class="resumen-dato">
+                            <span class="resumen-label">Faltantes</span>
+                            <span class="resumen-valor" id="total-faltantes">0</span>
+                        </div>
+                        <div class="resumen-dato">
+                            <span class="resumen-label">Sobrantes</span>
+                            <span class="resumen-valor" id="total-sobrantes">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Sobrantes -->
+                    <section class="conteo-sobrantes">
+                        <h3>Sobrantes</h3>
+                        <ul class="lista-sobrantes" id="lista-sobrantes"></ul>
+                    </section>
+
+                    <div class="conteo-acciones">
+                        <button type="button" class="btn-exportar" id="btn-exportar">
+                            <i class="fa-solid fa-file-arrow-down"></i> Exportar conteo
+                        </button>
+                        <button type="button" class="btn-reiniciar" id="btn-reiniciar">
+                            <i class="fa-solid fa-rotate-left"></i> Reiniciar conteo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\conteo.js"></script>
+</body>
+</html>

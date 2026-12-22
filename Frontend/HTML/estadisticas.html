@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Estadísticas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item active">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <h1 class="section-main-title">Estadísticas</h1>
+
+            <!-- Filtro de fechas + exportar general -->
+            <div class="stats-toolbar">
+                <div class="stats-fechas">
+                    <label for="fecha-inicial">De</label>
+                    <input type="date" id="fecha-inicial" class="filtro-select" />
+                    <label for="fecha-final">a</label>
+                    <input type="date" id="fecha-final" class="filtro-select" />
+                    <span class="stats-rango" id="stats-rango">Todo el historial</span>
+                </div>
+                <button type="button" class="btn-nuevo-activo" id="btn-exportar-general">Exportar reporte general</button>
+            </div>
+
+            <!-- Consultas -->
+            <section class="card stats-consultas">
+                <h3>Consultas</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h2 id="m-activos">0</h2>
+                        <p>Activos totales</p>
+                    </div>
+                    <div class="metric-card">
+                        <h2 id="m-categorias">0</h2>
+                        <p>Categorías</p>
+                    </div>
+                    <div class="metric-card">
+                        <h2 id="m-areas">0</h2>
+                        <p>Áreas</p>
+                    </div>
+                    <div class="metric-card">
+                        <h2 id="m-usuarios">0</h2>
+                        <p>Usuarios</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficas -->
+            <div class="stats-charts">
+                <section class="card stats-chart-card">
+                    <div class="stats-chart-head">
+                        <h3>Inventario por categoría</h3>
+                        <button type="button" class="btn-exportar-chico" data-grafica="categoria">Exportar</button>
+                    </div>
+                    <div class="stats-chart-body">
+                        <canvas id="chart-categoria"></canvas>
+                        <p class="stats-sin-datos" id="vacio-categoria">Sin datos para mostrar</p>
+                    </div>
+                </section>
+
+                <section class="card stats-chart-card">
+                    <div class="stats-chart-head">
+                        <h3>Inventario por área</h3>
+                        <button type="button" class="btn-exportar-chico" data-grafica="area">Exportar</button>
+                    </div>
+                    <div class="stats-chart-body">
+                        <canvas id="chart-area"></canvas>
+                        <p class="stats-sin-datos" id="vacio-area">Sin datos para mostrar</p>
+                    </div>
+                </section>
+
+                <section class="card stats-chart-card">
+                    <div class="stats-chart-head">
+                        <h3>Inventario por estado</h3>
+                        <button type="button" class="btn-exportar-chico" data-grafica="estado">Exportar</button>
+                    </div>
+                    <div class="stats-chart-body">
+                        <canvas id="chart-estado"></canvas>
+                        <p class="stats-sin-datos" id="vacio-estado">Sin datos para mostrar</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\estadisticas.js"></script>
+</body>
+</html>

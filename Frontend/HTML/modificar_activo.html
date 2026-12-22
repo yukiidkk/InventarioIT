@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Modificar activo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <button class="menu-toggle-btn" id="toggleBtn">
+                <i class="fa-solid fa-bars icon-menu"></i>
+                <span class="menu-text">Menú</span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="menu-text">Inicio</span>
+            </a>
+            <a href="activos.html" class="nav-item active">
+                <i class="fa-solid fa-box"></i>
+                <span class="menu-text">Activos</span>
+            </a>
+            <a href="estadisticas.html" class="nav-item">
+                <i class="fa-solid fa-chart-bar"></i>
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="categorias.html" data-permiso="categorias" class="nav-item">
+                <i class="fa-solid fa-tag"></i>
+                <span class="menu-text">Categorías</span>
+            </a>
+            <a href="areas.html" data-permiso="areas" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="menu-text">Áreas</span>
+            </a>
+            <a href="usuarios.html" data-permiso="usuarios" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Usuarios</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="login.html" class="nav-item salir">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="menu-text">Salir</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="brand-title">Inventario</h2>
+            <div class="user-profile">
+                <span class="user-name">Usuario</span>
+                <div class="profile-avatar-placeholder"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <div class="activos-header">
+                <h1 class="section-main-title">Modificar activo</h1>
+                <a href="agregar_activo.html" class="btn-nuevo-activo">
+                    <i class="fa-solid fa-plus"></i> Agregar activo
+                </a>
+            </div>
+
+            <form id="form-activo" class="activo-form" novalidate>
+                <div class="activo-form-grid">
+                    <!-- Columna izquierda -->
+                    <div class="activo-form-col">
+                        <div class="form-field">
+                            <label for="nombre">Nombre*</label>
+                            <input type="text" id="nombre" maxlength="100" required />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="identificador">Identificador</label>
+                            <input type="text" id="identificador" maxlength="50" autocomplete="off" />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="categoria">Categoría*</label>
+                            <select id="categoria" required>
+                                <option value="">Selecciona una categoría</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="area">Área*</label>
+                            <select id="area" required>
+                                <option value="">Selecciona un área</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="direccion-ip">Dirección IP</label>
+                            <input type="text" id="direccion-ip" maxlength="15" inputmode="decimal"
+                                   autocomplete="off" spellcheck="false" placeholder="xxx.xxx.xxx.xxx" />
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha -->
+                    <div class="activo-form-col">
+                        <div class="form-field">
+                            <label for="estado">Estado*</label>
+                            <select id="estado" required>
+                                <option value="">Selecciona un estado</option>
+                                <option value="Bueno">Bueno</option>
+                                <option value="Medio">Medio</option>
+                                <option value="Malo">Malo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="direccion-mac">MacAddress</label>
+                            <input type="text" id="direccion-mac" maxlength="17" autocomplete="off"
+                                   spellcheck="false" autocapitalize="characters" placeholder="xx:xx:xx:xx:xx:xx" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activo-form-footer">
+                    <button type="submit" class="btn-crear-activo">Modificar activo</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    </script>
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+    <script src="..\JS\formato_red.js"></script>
+    <script src="..\JS\modificar_activo.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="..\CSS\style.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <!-- Panel izquierdo -->
+        <section class="login-form-section">
+            <div class="form-wrapper">
+                <h1>Inicio de sesión</h1>
+                <form novalidate>
+                    <div class="input-group">
+                        <label for="usuario">Usuario</label>
+                        <input type="text" id="usuario" name="usuario" maxlength="15" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="contrasena">Contraseña</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="contrasena" name="contrasena" maxlength="255" required>
+                            <button type="button" class="toggle-password" id="toggle-password"
+                                    aria-label="Mostrar contraseña" aria-pressed="false">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-ingresar">Ingresar</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Panel derecho -->
+        <section class="login-banner-section">
+            <div class="banner-content">
+                <p class="quote">Visibilidad total sobre los activos tecnológicos</p>
+                <span class="department">Departamento de Tecnologías Inteligentes</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="..\JS\ui.js"></script>
+    <script src="..\JS\session.js"></script>
+
+    <script src="..\JS\login.js"></script>
+</body>
+</html>

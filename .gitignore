@@ -1,0 +1,21 @@
+# Configuración con claves privadas de Supabase
+
+# Entorno virtual de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Variables de entorno con claves privadas
+.env
+**/.env
+# Dependencias de Node (resto de la versi�n anterior)
+node_modules/
+
+# Script de inicio local
+iniciar.bat
