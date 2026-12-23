@@ -1,0 +1,52 @@
+-- WARNING: This schema is for context only and is not meant to be run.
+-- Table order and constraints may not be valid for execution.
+
+CREATE TABLE public.usuarios (
+  id_usuario integer NOT NULL DEFAULT nextval('usuarios_id_usuario_seq'::regclass),
+  nombre_usuario character varying NOT NULL,
+  apellidos character varying NOT NULL,
+  privilegios character varying NOT NULL,
+  usuario character varying NOT NULL,
+  contrasena character varying NOT NULL,
+  CONSTRAINT usuarios_pkey PRIMARY KEY (id_usuario)
+);
+CREATE TABLE public.categorias (
+  id_categoria integer NOT NULL DEFAULT nextval('categorias_id_categoria_seq'::regclass),
+  usuarios_id_usuario integer NOT NULL,
+  nombre_categoria character varying NOT NULL,
+  CONSTRAINT categorias_pkey PRIMARY KEY (id_categoria),
+  CONSTRAINT fk_categorias_usuario FOREIGN KEY (usuarios_id_usuario) REFERENCES public.usuarios(id_usuario)
+);
+CREATE TABLE public.areas (
+  id_area integer NOT NULL DEFAULT nextval('areas_id_area_seq'::regclass),
+  usuarios_id_usuario integer NOT NULL,
+  nombre_area character varying NOT NULL,
+  CONSTRAINT areas_pkey PRIMARY KEY (id_area),
+  CONSTRAINT fk_areas_usuario FOREIGN KEY (usuarios_id_usuario) REFERENCES public.usuarios(id_usuario)
+);
+CREATE TABLE public.activos (
+  id_activos integer NOT NULL DEFAULT nextval('activos_id_activos_seq'::regclass),
+  categorias_id_categoria integer NOT NULL,
+  areas_id_area integer NOT NULL,
+  usuarios_id_usuario integer NOT NULL,
+  nombre_activo character varying NOT NULL,
+  estado character varying NOT NULL,
+  direccion_ip character varying,
+  direccion_mac character varying,
+  qr character varying NOT NULL,
+  identificador character varying UNIQUE,
+  CONSTRAINT activos_pkey PRIMARY KEY (id_activos),
+  CONSTRAINT fk_activos_usuario FOREIGN KEY (usuarios_id_usuario) REFERENCES public.usuarios(id_usuario),
+  CONSTRAINT fk_activos_area FOREIGN KEY (areas_id_area) REFERENCES public.areas(id_area),
+  CONSTRAINT fk_activos_categoria FOREIGN KEY (categorias_id_categoria) REFERENCES public.categorias(id_categoria)
+);
+CREATE TABLE public.historial_activo (
+  id_historial integer NOT NULL DEFAULT nextval('historial_activo_id_historial_seq'::regclass),
+  activos_id_activos integer NOT NULL,
+  usuarios_id_usuario integer NOT NULL,
+  fecha date NOT NULL,
+  descripcion_cambio character varying NOT NULL,
+  CONSTRAINT historial_activo_pkey PRIMARY KEY (id_historial),
+  CONSTRAINT fk_historial_usuario FOREIGN KEY (usuarios_id_usuario) REFERENCES public.usuarios(id_usuario),
+  CONSTRAINT fk_historial_activo FOREIGN KEY (activos_id_activos) REFERENCES public.activos(id_activos)
+);
